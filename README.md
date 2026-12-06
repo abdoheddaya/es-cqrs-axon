@@ -25,6 +25,12 @@ Exécuter chaque service dans un terminal distinct, depuis son propre dossier :
 # Après arrêt du service, revenir à la racine avant de choisir un autre service.
 ```
 
+## Tests automatisés
+
+Les tests Maven activent le profil `test` (H2 en mémoire, sans connexion à Axon
+Server). La configuration de développement PostgreSQL/Axon reste inchangée.
+Ces tests ne remplacent pas un scénario d'intégration avec les conteneurs.
+
 ## Droits et limites
 
 Aucune licence de projet n'est fournie dans le dépôt source inspecté. Cette adaptation est publiée sur la base de l'autorisation de reprise, modification et publication déclarée par le responsable de ce dépôt. Elle n'ajoute aucune licence ni autorisation générale de réutilisation. Les avis de tiers restent applicables.
