@@ -8,12 +8,12 @@
         <version>4.1.2</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>halima.idouaksim</groupId>
+    <groupId>io.github.abdoheddaya</groupId>
     <artifactId>demo-es-cqrs-axon</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>demo-es-cqrs-axon</name>
     <description>demo-es-cqrs-axon</description>
-    <url/>
+    <url>https://github.com/abdoheddaya/es-cqrs-axon</url>
     <licenses>
         <license/>
     </licenses>
@@ -21,10 +21,9 @@
         <developer/>
     </developers>
     <scm>
-        <connection/>
-        <developerConnection/>
-        <tag/>
-        <url/>
+        <connection>scm:git:https://github.com/abdoheddaya/es-cqrs-axon.git</connection>
+        <developerConnection>scm:git:git@github.com:abdoheddaya/es-cqrs-axon.git</developerConnection>
+        <url>https://github.com/abdoheddaya/es-cqrs-axon</url>
     </scm>
     <properties>
         <java.version>21</java.version>

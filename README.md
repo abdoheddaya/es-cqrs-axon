@@ -1,3 +1,40 @@
+# es-cqrs-axon
+
+Gestion de comptes avec CQRS, Event Sourcing et Axon.
+
+Dépôt : [abdoheddaya/es-cqrs-axon](https://github.com/abdoheddaya/es-cqrs-axon).
+
+Cette version adapte un projet existant avec autorisation. L'historique Git conserve les contributions d'origine ; les nouveaux commits ne revendiquent que leurs propres modifications.
+
+## Prérequis et exécution
+
+- JDK 21 recommandé ; les versions Java déclarées dans chaque pom.xml restent inchangées.
+- Maven Wrapper fourni dans chaque service (pas besoin de Maven global).
+- Docker Compose pour les dépendances lorsque le dépôt fournit un fichier compose.
+
+Démarrer les dépendances avec `docker compose up -d` (compose.yaml), puis lancer Spring Boot.
+
+Exécuter chaque service dans un terminal distinct, depuis son propre dossier :
+
+```sh
+# .
+# Depuis la racine
+# Windows : .\mvnw.cmd test
+./mvnw test
+./mvnw spring-boot:run
+# Après arrêt du service, revenir à la racine avant de choisir un autre service.
+```
+
+## Droits et limites
+
+Aucune licence de projet n'est fournie dans le dépôt source inspecté. Cette adaptation est publiée sur la base de l'autorisation de reprise, modification et publication déclarée par le responsable de ce dépôt. Elle n'ajoute aucune licence ni autorisation générale de réutilisation. Les avis de tiers restent applicables.
+
+Les captures historiques ont été retirées de cette version pour ne pas republier de données personnelles ni de secrets de démonstration. Elles restent présentes dans l'historique conservé ; tout identifiant réel qui y aurait figuré doit être révoqué ou renouvelé.
+
+Les identifiants et mots de passe de démonstration ne conviennent pas à la production. Le changement des espaces de noms Java peut rendre incompatibles d'anciens événements Axon sérialisés : utiliser un environnement de démonstration neuf ou prévoir une migration explicite, sans effacer les données existantes.
+
+## Documentation technique conservée
+
 # TP : Event Sourcing & CQRS avec Spring Boot et Axon Framework
 
 Application de gestion de comptes bancaires illustrant les patterns **Event Sourcing** et **CQRS** (Command Query Responsibility Segregation) avec **Spring Boot**, **Axon Framework** et **Axon Server**.
@@ -107,17 +144,17 @@ Un contrôleur `AccountCommandController` expose les opérations d'écriture sou
 
 Documentation Swagger (`/swagger-ui.html`) :
 
-![img.png](img.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### 4.3 Erreur : aucun handler pour la commande
 
 Tant que la commande n'est pas traitée par un agrégat, l'envoi échoue avec l'erreur `No handler was subscribed for command`.
 
-![img_1.png](img_1.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 Pour afficher le message d'erreur côté client, un `@ExceptionHandler` retournant `exception.getMessage()` a été ajouté au contrôleur :
 
-![img_2.png](img_2.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### 4.4 Création de l'agrégat `AccountAggregate`
 
@@ -129,7 +166,7 @@ L'agrégat contient :
 
 Premier test de la création d'un compte :
 
-![img_3.png](img_3.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### 4.5 Ajout de l'annotation `@AggregateIdentifier`
 
@@ -140,33 +177,33 @@ Un problème est apparu : *l'identifiant de l'agrégat ne peut pas être nul*. I
 
 C'est grâce à ces deux annotations qu'Axon associe la commande à l'agrégat.
 
-![img_4.png](img_4.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### 4.6 Event Store en mémoire (H2)
 
 Avec la configuration par défaut, Axon crée ses propres tables dans H2 (console H2 activée).
 
-![img_5.png](img_5.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 Les événements sont stockés dans la table `domain_event_entry` (identifiant de l'agrégat, type, timestamp, payload, métadonnées…).
 
-![img_6.png](img_6.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### 4.7 Passage à PostgreSQL avec Docker Compose
 
 Un fichier `docker-compose.yml` démarre PostgreSQL et pgAdmin (réseau et volumes dédiés).
 
-![img_7.png](img_7.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
-![img_8.png](img_8.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 Intégration de la base PostgreSQL dans IntelliJ (Database → Data Source) :
 
-![img_9.png](img_9.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 Test d'ajout d'un compte avec PostgreSQL : l'événement `AccountCreatedEvent` est bien persisté dans `domain_event_entry`.
 
-![img_10.png](img_10.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### 4.8 Sérialisation des événements en JSON
 
@@ -180,7 +217,7 @@ axon.serializer.messages=xstream
 
 Un endpoint de test `GET /commands/account/events/{accountId}` lit les événements d'un agrégat via `EventStore.readEvents(accountId)` :
 
-![img_11.png](img_11.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### 4.9 Activation automatique du compte
 
@@ -188,35 +225,35 @@ Un endpoint de test `GET /commands/account/events/{accountId}` lit les événeme
 
 **1. Création du compte**
 
-![img_12.png](img_12.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 **2. Deux événements enregistrés (création et activation)**
 
-![img_13.png](img_13.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### 4.10 Crédit d'un compte
 
 Nouvelle chaîne : `CreditAccountRequestDTO` → `CreditAccountCommand` → handler dans l'agrégat (compte activé, montant positif) → `AccountCreditedEvent` → `@EventSourcingHandler` (`balance += amount`).
 
-![img_14.png](img_14.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
-![img_15.png](img_15.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### 4.11 Débit d'un compte
 
 Mêmes étapes, avec une règle métier supplémentaire : le **solde doit être suffisant**. Un débit supérieur au solde est refusé et aucun événement n'est ajouté à l'Event Store.
 
-![img_16.png](img_16.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
-![img_17.png](img_17.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### 4.12 Changement de statut
 
 `PUT /commands/account/updateStatus` : règle métier — le compte ne doit pas déjà être dans le statut demandé. Un compte `SUSPENDED` ne peut plus être crédité ni débité tant qu'il n'est pas réactivé.
 
-![img_18.png](img_18.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
-![img_19.png](img_19.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ---
 
@@ -245,11 +282,11 @@ Les `@EventHandler` s'abonnent aux événements et alimentent la base de lecture
 
 Au démarrage, Axon **rejoue** les événements passés vers les handlers (*replay*) :
 
-![img_20.png](img_20.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 La base de lecture contient alors les tables `account` et `account_operation` :
 
-![img_21.png](img_21.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 > **Remarque** : Axon mémorise la position du dernier événement traité dans la table `token_entry`. En cas de besoin de rejouer tous les événements, il faut vider cette table (et les tables de lecture). Attention également à ne pas utiliser `ddl-auto=create` qui écrase la base à chaque redémarrage : utiliser `update`.
 
@@ -261,21 +298,21 @@ Synchronisation entre la base d'écriture (Event Store) et la base de lecture :
 
 `http://localhost:8081/query/accounts/all`
 
-![img_22.png](img_22.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### 5.4 Relevé de compte (*Account Statement*)
 
 `GET /query/accounts/accountStatement/{accountId}` retourne un `AccountStatementResponseDTO` (le compte + la liste de ses opérations) via `GetAccountStatementQuery` et `ResponseTypes.instanceOf(...)`.
 
-![img_23.png](img_23.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
-![img_24.png](img_24.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### 5.5 Suivi en temps réel (*Watch*)
 
 Un endpoint `GET /query/accounts/watch/{accountId}` retourne un `Flux<AccountOperation>` (`text/event-stream`) grâce à une **subscription query** (`WatchEventQuery`). Côté handlers, le `QueryUpdateEmitter` pousse chaque opération (crédit/débit) vers les abonnés.
 
-![img_25.png](img_25.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ---
 
@@ -291,9 +328,9 @@ Pour utiliser **Axon Server** :
 
 Les événements ne sont alors plus stockés dans PostgreSQL mais dans Axon Server :
 
-![img_26.png](img_26.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
-![img_27.png](img_27.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ---
 
